@@ -21,14 +21,20 @@ app.use("/api/admin", require("./routes/admin"));
 app.use("/api/site", require("./routes/site"));
 app.use("/api/contact", require("./routes/contact"));
 app.use("/api/notifications", require("./routes/notifications"));
+app.use("/api/services", require("./routes/services"));
 
-// Uploaded deposit proofs
-fs.mkdirSync(config.uploadDir, { recursive: true });
+// Uploaded deposit proofs (local disk fallback; on Vercel use Cloudinary)
+try {
+  fs.mkdirSync(config.uploadDir, { recursive: true });
+} catch (err) {
+  console.error("[uploads] cannot create upload dir:", err.message);
+}
 app.use("/uploads", express.static(config.uploadDir, { fallthrough: true, maxAge: "1d" }));
 
-// The static site itself (HTML/CSS/JS/assets at the repo root)
-const siteRoot = path.resolve(__dirname, "..", "..");
-// Backend sources live under the same root — never serve them.
+// The static site itself (HTML/CSS/JS/assets live in public/).
+// On Vercel, public/ is served by the CDN and this middleware is ignored.
+const siteRoot = path.resolve(__dirname, "..", "..", "public");
+// Backend sources live outside public/ — never serve them.
 app.use("/server", (req, res) => {
   res.status(404).json({ error: { code: "not-found", message: "Not found." } });
 });

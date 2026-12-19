@@ -230,11 +230,21 @@ const proofUpload = multer({
           cb(null, `${Date.now()}_${safe}`);
         },
       }),
-  limits: { fileSize: 5 * 1024 * 1024 },
+  // Vercel caps request bodies at 4.5 MB, so keep files at 4 MB.
+  limits: { fileSize: 4 * 1024 * 1024 },
   fileFilter: proofFilter,
 });
 
 router.post("/deposits/proof", (req, res) => {
+  // Serverless disks are temporary, so proof uploads need Cloudinary on Vercel.
+  if (process.env.VERCEL && !useCloudinary) {
+    return res.status(503).json({
+      error: {
+        code: "storage/not-configured",
+        message: "Proof uploads are not configured. Set the CLOUDINARY_* environment variables.",
+      },
+    });
+  }
   proofUpload.single("file")(req, res, async (err) => {
     if (err) {
       const status = err.code === "LIMIT_FILE_SIZE" ? 400 : 400;

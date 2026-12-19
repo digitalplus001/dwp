@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact DWP | Crypto Wealth Management &amp; Digital Asset Advisory</title>
+  <meta name="description" content="Contact Digital Wealth Partners. Complete the form and a member of our team will be in contact as soon as possible.">
+  <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+  <div class="top-strip">
+    <div class="container">
+      <span><i class="bi bi-shield-check"></i> SEC-registered investment adviser &middot; Dallas, Texas</span>
+      <span class="top-strip__hide-sm">Already a client? <a href="dashboard.html">Open your dashboard</a></span>
+    </div>
+  </div>
+
+  <header class="site-header" id="header">
+    <div class="site-header__inner">
+      <a href="index.html" class="logo"><img src="assets/logo.png?v=2" alt="Digital Wealth Partners"></a>
+      <button class="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false"><i class="bi bi-list"></i></button>
+      <nav class="site-nav" id="main-nav">
+        <a href="index.html" class="nav-item">Home</a>
+        <div class="nav-dropdown">
+          <a href="private-client.html" class="nav-item">Private Client <i class="bi bi-chevron-down"></i></a>
+          <div class="nav-dropdown__menu">
+            <a href="private-client.html"><i class="bi bi-briefcase"></i><span><strong>Private Client Overview</strong><span>Entity, trust, estate and tax structures</span></span></a>
+            <a href="service.html?service=llc"><i class="bi bi-buildings"></i><span><strong>LLC &amp; Entity Formation</strong><span>Wyoming Digital Asset LLC</span></span></a>
+            <a href="service.html?service=living-trust"><i class="bi bi-bank"></i><span><strong>Revocable Living Trust</strong><span>Self-directed packages from $1,000</span></span></a>
+            <a href="service.html?service=wapt"><i class="bi bi-shield-lock"></i><span><strong>Wyoming Asset Protection Trust</strong><span>Attorney-drafted estate plans</span></span></a>
+            <a href="service.html?service=crypto-tax"><i class="bi bi-receipt-cutoff"></i><span><strong>Crypto Tax Support</strong><span>Records, reports and CPA help</span></span></a>
+          </div>
+        </div>
+        <a href="services.html" class="nav-item">Wealth</a>
+        <a href="digital-asset-custody.html" class="nav-item">Custody</a>
+        <a href="about-us.html" class="nav-item">About</a>
+        <a href="blog.html" class="nav-item">Insights</a>
+        <div class="mobile-cta">
+          <a href="login.html" class="btn btn-outline">Login</a>
+          <a href="signup.html" class="btn btn-primary contact-btn">Get Started</a>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <a href="login.html" class="header-signin">Login</a>
+        <a href="signup.html" class="btn btn-primary contact-btn">Get Started</a>
+      </div>
+      <div class="mobile-overlay" id="mobile-overlay" hidden></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumbs"><a href="index.html">Home</a> <i class="bi bi-chevron-right"></i> <span>Contact</span></div>
+        <span class="eyebrow">Contact us</span>
+        <h1 data-reveal>Speak directly with <em>our team.</em></h1>
+        <p data-reveal style="--reveal-delay:80ms">A short conversation is the best way to understand whether we are a fit. Share a little about your situation and a senior advisor will respond personally.</p>
+      </div>
+    </section>
+
+    <section class="section section--ivory">
+      <div class="container">
+        <div class="contact-layout">
+          <div>
+            <p style="color:var(--muted);margin-bottom:22px">Thank you for your interest in working with Digital Wealth Partners. Please complete the form below and a member of our team will be in contact as soon as possible.</p>
+            <form id="contact-form" class="contact-form" novalidate>
+              <div class="form-row">
+                <div class="form-group half">
+                  <label>Name <span class="required">*</span></label>
+                  <input type="text" name="firstName" id="firstName" autocomplete="given-name">
+                  <span class="field-hint">First</span>
+                  <span class="error-message" data-error="firstName"></span>
+                </div>
+                <div class="form-group half">
+                  <label>Last name</label>
+                  <input type="text" name="lastName" id="lastName" autocomplete="family-name">
+                  <span class="field-hint">Last</span>
+                  <span class="error-message" data-error="lastName"></span>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Email <span class="required">*</span></label>
+                  <input type="email" name="email" id="email" autocomplete="email">
+                  <span class="error-message" data-error="email"></span>
+                </div>
+                <div class="form-group">
+                  <label>Phone <span class="required">*</span></label>
+                  <input type="tel" name="phone" id="phone" autocomplete="tel">
+                  <span class="error-message" data-error="phone"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Address</label>
+                <div class="address-line">
+                  <input type="text" name="address.line1" id="addressLine1" autocomplete="address-line1" placeholder="Street address">
+                </div>
+                <div class="address-line" style="margin-top:10px">
+                  <input type="text" name="address.line2" id="addressLine2" autocomplete="address-line2" placeholder="Apartment, suite, etc. (optional)">
+                </div>
+                <div class="form-row three-columns" style="margin-top:10px">
+                  <div>
+                    <input type="text" name="address.city" id="addressCity" autocomplete="address-level2">
+                    <span class="field-hint">City</span>
+                  </div>
+                  <div>
+                    <input type="text" name="address.state" id="addressState" autocomplete="address-level1">
+                    <span class="field-hint">State/Province</span>
+                  </div>
+                  <div>
+                    <input type="text" name="address.zip" id="addressZip" autocomplete="postal-code">
+                    <span class="field-hint">Zip/Postal</span>
+                  </div>
+                </div>
+                <select name="address.country" id="addressCountry" aria-label="Country" style="margin-top:10px">
+                  <option value="">Select Country</option>
+                </select>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Client Type <span class="required">*</span></label>
+                  <select name="clientType" id="clientType" required>
+                    <option value="">Select One</option>
+                    <option value="Individual">Individual</option>
+                    <option value="Family Office">Family Office</option>
+                    <option value="RIA Firm">RIA Firm</option>
+                    <option value="TAMP">TAMP</option>
+                  </select>
+                  <span class="error-message" data-error="clientType"></span>
+                </div>
+                <div class="form-group">
+                  <label>Current Allocation to Digital Assets <span class="required">*</span></label>
+                  <select name="currentAllocation" id="currentAllocation" required>
+                    <option value="">Select One</option>
+                    <option value="Less than $500k USD">Less than $500k USD</option>
+                    <option value="Greater than $100k USD">Greater than $100k USD</option>
+                  </select>
+                  <span class="error-message" data-error="currentAllocation"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Do you have a LLC, Trust, or Corporation? <span class="required">*</span></label>
+                <div class="radio-group" role="radiogroup" aria-label="LLC, Trust, or Corporation">
+                  <label><input type="radio" name="hasLLCTrust" value="Yes"> Yes</label>
+                  <label><input type="radio" name="hasLLCTrust" value="No"> No</label>
+                </div>
+                <span class="error-message" data-error="hasLLCTrust"></span>
+              </div>
+
+              <div class="form-group" id="llc-name-group" hidden>
+                <label>Name of LLC/Trust/Corp?</label>
+                <input type="text" name="LLCTrustName" id="LLCTrustName">
+              </div>
+
+              <div class="form-group">
+                <label>Do you currently hold 100,000 or more XRP Tokens? <span class="required">*</span></label>
+                <div class="radio-group" role="radiogroup" aria-label="XRP holdings">
+                  <label><input type="radio" name="hasXRP" value="Yes"> Yes</label>
+                  <label><input type="radio" name="hasXRP" value="No"> No</label>
+                </div>
+                <span class="error-message" data-error="hasXRP"></span>
+              </div>
+
+              <div class="form-group">
+                <label>Please list all digital assets you are interested in transferring to institutional custody: <span class="required">*</span></label>
+                <input type="text" name="digitalAssets" id="digitalAssets">
+                <span class="error-message" data-error="digitalAssets"></span>
+              </div>
+
+              <div class="form-group">
+                <label>Message <span class="required">*</span></label>
+                <textarea name="message" id="message" rows="5" maxlength="750"></textarea>
+                <div class="char-count"><span id="char-count">0</span> of 750 max characters</div>
+                <span class="error-message" data-error="message"></span>
+              </div>
+
+              <div class="form-group">
+                <div class="checkbox-group">
+                  <label>
+                    <input type="checkbox" name="acceptedComms" id="acceptedComms" required>
+                    <span>I understand that if I receive any communication outside of official channels, I should report it to DWP immediately. DWP will never request seed phrases or ask to send cryptocurrency via email, Discord, Telegram, or any other informal platform.</span>
+                  </label>
+                </div>
+                <span class="error-message" data-error="acceptedComms"></span>
+              </div>
+
+              <div class="form-group" style="margin-bottom:0">
+                <button type="submit" class="submit-button" id="submit-btn">Send message <i class="bi bi-arrow-right"></i></button>
+                <div class="success-message" id="form-success" hidden>Form submitted successfully!</div>
+                <div class="error-message form-submit-error" id="form-submit-error" hidden></div>
+              </div>
+            </form>
+          </div>
+
+          <aside class="contact-aside">
+            <div class="contact-aside__img" data-reveal>
+              <img src="assets/contact-side.jpg" alt="Digital Wealth Partners" loading="lazy">
+            </div>
+            <div class="contact-info-card" data-reveal style="--reveal-delay:80ms">
+              <h3>What happens next</h3>
+              <ul>
+                <li><i class="bi bi-chat-dots"></i><span>A senior advisor reads your note and replies personally.</span></li>
+                <li><i class="bi bi-clipboard-check"></i><span>We schedule a short structural review of where your assets live.</span></li>
+                <li><i class="bi bi-map"></i><span>You leave with a written summary and clear next steps.</span></li>
+              </ul>
+            </div>
+            <div class="contact-info-card" style="background:var(--emerald);color:#fff" data-reveal style="--reveal-delay:140ms">
+              <h3 style="color:#fff">Already a client?</h3>
+              <p style="color:rgba(255,255,255,.85);margin-bottom:12px">Send a secure message or place a Private Client order in your portal.</p>
+              <a href="dashboard.html" class="btn btn-light btn-sm">Open dashboard <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/countries.js"></script>
+  <script src="js/footer.js?v=4"></script>
+  <script src="js/site-nav.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>

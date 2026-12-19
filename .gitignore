@@ -1,5 +1,6 @@
 # Runtime artifacts
 /uploads/
+/node_modules/
 server/node_modules/
 server/.env
 *.env.example

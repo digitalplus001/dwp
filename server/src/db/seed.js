@@ -8,7 +8,7 @@ const { query } = require("./pool");
 // Extract window.SITE_CONFIG from the frontend config so the seeded wallets
 // always match what the site ships with.
 function readSiteConfig() {
-  const file = path.resolve(__dirname, "..", "..", "..", "js", "config.js");
+  const file = path.resolve(__dirname, "..", "..", "..", "public", "js", "config.js");
   try {
     const src = fs.readFileSync(file, "utf8");
     const match = src.match(/window\.SITE_CONFIG\s*=\s*([\s\S]*?)\n\s*(?:window\.|\/\/|$)/);
@@ -17,7 +17,7 @@ function readSiteConfig() {
     vm.runInNewContext(`result = ${match[1].trim().replace(/,\s*$/, "")}`, sandbox, { timeout: 1000 });
     return sandbox.result || null;
   } catch (err) {
-    console.warn("Could not read js/config.js SITE_CONFIG:", err.message);
+    console.warn("Could not read public/js/config.js SITE_CONFIG:", err.message);
     return null;
   }
 }

@@ -1,5 +1,11 @@
 const path = require("path");
+const os = require("os");
 require("dotenv").config({ path: path.join(__dirname, "..", ".env") });
+
+// Vercel functions have a read-only filesystem except for the OS temp folder.
+const defaultUploadDir = process.env.VERCEL
+  ? path.join(os.tmpdir(), "dwp-uploads")
+  : path.resolve(__dirname, "..", "..", "uploads");
 
 function list(value, fallback) {
   const out = String(value || fallback || "")
@@ -13,7 +19,9 @@ const config = {
   port: Number(process.env.PORT || 3000),
   publicUrl: (process.env.PUBLIC_URL || `http://localhost:${process.env.PORT || 3000}`).replace(/\/$/, ""),
   databaseUrl: process.env.DATABASE_URL || "",
-  uploadDir: path.resolve(__dirname, "..", "..", process.env.UPLOAD_DIR || "uploads"),
+  uploadDir: process.env.UPLOAD_DIR
+    ? path.resolve(process.env.UPLOAD_DIR)
+    : defaultUploadDir,
   jwt: {
     secret: process.env.JWT_SECRET || "",
     ttl: process.env.JWT_TTL || "7d",

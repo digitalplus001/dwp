@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Private Client Service | Digital Wealth Partners</title>
+  <meta name="description" content="DWP Private Client services: Wyoming LLC formation, revocable living trusts, Wyoming Asset Protection Trust and crypto tax support.">
+  <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+  <div class="top-strip">
+    <div class="container">
+      <span><i class="bi bi-shield-check"></i> SEC-registered investment adviser &middot; Dallas, Texas</span>
+      <span class="top-strip__hide-sm">Pay in crypto &mdash; <a href="private-client.html">All services</a></span>
+    </div>
+  </div>
+
+  <header class="site-header" id="header">
+    <div class="site-header__inner">
+      <a href="index.html" class="logo">
+        <img src="assets/logo.png?v=2" alt="Digital Wealth Partners">
+      </a>
+      <button class="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false">
+        <i class="bi bi-list"></i>
+      </button>
+      <nav class="site-nav" id="main-nav">
+        <a href="index.html" class="nav-item">Home</a>
+        <div class="nav-dropdown">
+          <a href="private-client.html" class="nav-item active">Private Client <i class="bi bi-chevron-down"></i></a>
+          <div class="nav-dropdown__menu">
+            <a href="private-client.html"><i class="bi bi-briefcase"></i><span><strong>Private Client Overview</strong><span>Entity, trust, estate and tax structures</span></span></a>
+            <a href="service.html?service=llc"><i class="bi bi-buildings"></i><span><strong>LLC &amp; Entity Formation</strong><span>Wyoming Digital Asset LLC</span></span></a>
+            <a href="service.html?service=living-trust"><i class="bi bi-bank"></i><span><strong>Revocable Living Trust</strong><span>Self-directed packages from $1,000</span></span></a>
+            <a href="service.html?service=wapt"><i class="bi bi-shield-lock"></i><span><strong>Wyoming Asset Protection Trust</strong><span>Attorney-drafted estate plans</span></span></a>
+            <a href="service.html?service=crypto-tax"><i class="bi bi-receipt-cutoff"></i><span><strong>Crypto Tax Support</strong><span>Records, reports and CPA help</span></span></a>
+          </div>
+        </div>
+        <a href="services.html" class="nav-item">Wealth</a>
+        <a href="digital-asset-custody.html" class="nav-item">Custody</a>
+        <a href="about-us.html" class="nav-item">About</a>
+        <a href="blog.html" class="nav-item">Insights</a>
+        <div class="mobile-cta">
+          <a href="login.html" class="btn btn-outline">Login</a>
+          <a href="signup.html" class="btn btn-primary contact-btn">Get Started</a>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <a href="login.html" class="header-signin">Login</a>
+        <a href="signup.html" class="btn btn-primary contact-btn">Get Started</a>
+      </div>
+      <div class="mobile-overlay" id="mobile-overlay" hidden></div>
+    </div>
+  </header>
+
+  <main id="service-root">
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumbs" id="svc-crumbs"><a href="index.html">Home</a> <i class="bi bi-chevron-right"></i> <a href="private-client.html">Private Client</a></div>
+        <span class="eyebrow" id="svc-eyebrow">Private Client</span>
+        <h1 id="svc-title">Loading service…</h1>
+        <p id="svc-summary"></p>
+        <div class="svc-meta" id="svc-meta"></div>
+        <div class="hero__actions" id="svc-actions"></div>
+      </div>
+    </section>
+
+    <section class="section section--ivory">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">What makes it different</span>
+          <h2 class="section-title">Built around how digital assets actually work.</h2>
+        </div>
+        <div class="svc-highlight-grid" id="svc-highlights"></div>
+      </div>
+    </section>
+
+    <section class="section section--paper">
+      <div class="container">
+        <div class="split">
+          <div>
+            <span class="eyebrow" id="svc-includes-eyebrow">What is included</span>
+            <h2 class="section-title">Everything in one engagement.</h2>
+            <p class="section-lead">Clear scope. No hidden steps. Our team coordinates the work and keeps you updated in your client portal.</p>
+          </div>
+          <ul class="check-list" id="svc-includes"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--ivory" id="packages">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <span class="eyebrow">Pricing</span>
+          <h2 class="section-title">Choose your package.</h2>
+          <p class="section-lead">No card is charged online. Place your order, pay our team directly in crypto using the wallet details shown, then upload your receipt for review.</p>
+        </div>
+        <div class="pricing-grid" id="svc-packages"></div>
+        <p id="svc-error" class="form-msg error" hidden>We could not load this service. Please refresh or <a href="contact.html">contact us</a>.</p>
+      </div>
+    </section>
+
+    <section class="section section--ink">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <span class="eyebrow">How it works</span>
+          <h2 class="section-title">From order to engagement.</h2>
+        </div>
+        <div class="steps" id="svc-steps"></div>
+      </div>
+    </section>
+
+    <section class="section section--paper">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Questions</span>
+          <h2 class="section-title">Frequently asked questions.</h2>
+        </div>
+        <div class="faq-list" id="svc-faqs"></div>
+      </div>
+    </section>
+
+    <section class="section section--ivory">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Continue with Private Client</span>
+          <h2 class="section-title">Related services.</h2>
+        </div>
+        <div class="grid grid-3" id="svc-related"></div>
+      </div>
+    </section>
+
+    <section class="section section--paper" style="padding-top:0">
+      <div class="container">
+        <div class="disclosure">
+          <strong>Important disclosures.</strong> Digital Wealth Partners is not a law firm and does not provide legal or tax advice. LLC formation, trust drafting and estate planning are coordinated with or provided by qualified independent legal counsel licensed in the applicable jurisdiction. Asset protection structures, including Wyoming LLCs and trusts, do not guarantee protection against all claims, creditors or losses. Outcomes depend on jurisdiction, timing, specific facts and applicable law. Tax matters are handled through referrals to qualified independent tax professionals. The information on this page is general and is not legal or tax advice. Specific fee schedules, scope of engagement and conflicts of interest are disclosed in writing before engagement.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="js/api.js"></script>
+  <script src="js/private-client.js"></script>
+  <script src="js/footer.js?v=4"></script>
+  <script src="js/site-nav.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

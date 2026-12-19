@@ -1,0 +1,610 @@
+/* ==========================================================================
+   DWP theme bridge — applies the new brand palette and fonts to the
+   auth pages, client dashboard and admin console without changing markup.
+   Loaded AFTER dashboard.css / admin.css / login.css / signup.css.
+   ========================================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap");
+
+:root {
+  --dwp-navy: #0a1c2b;
+  --dwp-navy-2: #102b3d;
+  --dwp-emerald: #1c6b58;
+  --dwp-emerald-2: #2a8c73;
+  --dwp-emerald-soft: #e3f1eb;
+  --dwp-ivory: #f8f6f1;
+  --dwp-line: #e2dfd6;
+}
+
+body {
+  font-family: "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+button,
+input,
+select,
+textarea {
+  font-family: "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+h1,
+.page-title,
+.form-title,
+.login-header h2,
+.dash-welcome-header h1 {
+  letter-spacing: -0.02em;
+}
+
+/* ── Public header used on auth pages ─────────────────────────────────── */
+.header,
+body.login-page .header,
+body.signup-page .header,
+body.auth-page .header {
+  background: rgba(10, 28, 43, 0.96) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: none !important;
+}
+.header .nav-item {
+  color: rgba(248, 246, 241, 0.82) !important;
+  padding: 10px 14px !important;
+  border-radius: 10px !important;
+  font-family: "Figtree", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+}
+.header .nav-item:hover,
+.header .nav-item.active {
+  color: #fff !important;
+  background: rgba(42, 140, 115, 0.25) !important;
+}
+.header .logo img {
+  height: 40px;
+  filter: brightness(0) invert(1);
+}
+.header .contact-btn {
+  background: var(--dwp-emerald) !important;
+  border-color: var(--dwp-emerald) !important;
+  border-radius: 999px !important;
+  color: #fff !important;
+}
+.header .contact-btn:hover {
+  background: var(--dwp-emerald-2) !important;
+}
+.header .mobile-menu-btn {
+  color: var(--dwp-ivory);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+/* ── Auth pages (login / signup / verify / reset) ─────────────────────── */
+body.login-page,
+body.signup-page,
+body.auth-page {
+  background:
+    radial-gradient(900px 460px at 12% 0%, rgba(42, 140, 115, 0.16), transparent 60%),
+    var(--dwp-ivory) !important;
+  color: #1c2a33;
+}
+.login-card,
+.form-card,
+.login-container .login-card,
+.verify-card,
+.auth-card {
+  border-radius: 22px !important;
+  border: 1px solid var(--dwp-line) !important;
+  box-shadow: 0 24px 70px rgba(10, 28, 43, 0.12) !important;
+  background: #fff !important;
+}
+.form-title {
+  font-family: "Instrument Serif", Georgia, serif !important;
+  font-weight: 400 !important;
+  color: var(--dwp-navy) !important;
+  letter-spacing: -0.01em;
+  font-size: clamp(1.9rem, 3vw, 2.5rem) !important;
+}
+.login-page .login-container {
+  background: transparent !important;
+}
+.login-page .login-header {
+  background: linear-gradient(135deg, #0a1c2b 0%, #102b3d 100%) !important;
+}
+.login-page .login-header h2 {
+  color: var(--dwp-ivory) !important;
+  font-family: "Instrument Serif", Georgia, serif !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.01em;
+  font-size: clamp(1.9rem, 3vw, 2.5rem) !important;
+}
+.login-page .login-header p {
+  color: rgba(248, 246, 241, 0.82) !important;
+}
+.login-form .link-primary {
+  color: var(--dwp-emerald) !important;
+}
+.form-control,
+.form-select {
+  border-radius: 11px !important;
+  border: 1px solid var(--dwp-line) !important;
+  background: var(--dwp-ivory) !important;
+  color: #1c2a33 !important;
+  font-family: "Figtree", sans-serif !important;
+}
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--dwp-emerald-2) !important;
+  box-shadow: 0 0 0 3px rgba(42, 140, 115, 0.16) !important;
+  background: #fff !important;
+}
+.btn-login,
+.signup-btn-primary,
+.auth-btn-primary {
+  background: var(--dwp-emerald) !important;
+  border-color: var(--dwp-emerald) !important;
+  color: #fff !important;
+  border-radius: 999px !important;
+  box-shadow: 0 12px 26px rgba(28, 107, 88, 0.26);
+}
+.btn-login:hover,
+.signup-btn-primary:hover,
+.auth-btn-primary:hover {
+  background: var(--dwp-emerald-2) !important;
+}
+.signup-btn-secondary {
+  border-radius: 999px !important;
+  border-color: rgba(10, 28, 43, 0.25) !important;
+  color: var(--dwp-navy) !important;
+}
+.link-primary {
+  color: var(--dwp-emerald) !important;
+}
+.step-indicator .step.active .step-number,
+.step-indicator .step.completed .step-number {
+  background: var(--dwp-emerald) !important;
+  border-color: var(--dwp-emerald) !important;
+}
+.step-indicator .step.active .step-label,
+.step-indicator .step.completed .step-label {
+  color: var(--dwp-emerald) !important;
+}
+.progress-bar {
+  background: linear-gradient(90deg, var(--dwp-emerald), var(--dwp-emerald-2)) !important;
+}
+
+/* ── Client dashboard ─────────────────────────────────────────────────── */
+body.thedwp-dashboard {
+  background: #f2f1ec !important;
+  font-family: "Figtree", sans-serif !important;
+}
+.portal-sidebar {
+  background: linear-gradient(180deg, #0a1c2b 0%, #0e2839 100%) !important;
+}
+.portal-sidebar__caption,
+.portal-tab {
+  color: rgba(248, 246, 241, 0.72) !important;
+}
+.portal-tab:hover {
+  background: rgba(42, 140, 115, 0.18) !important;
+  color: #fff !important;
+}
+.portal-tab.active {
+  background: var(--dwp-emerald) !important;
+  color: #fff !important;
+}
+.portal-pagehead h1 {
+  font-family: "Instrument Serif", Georgia, serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(2rem, 3.4vw, 2.8rem) !important;
+  color: var(--dwp-navy) !important;
+  letter-spacing: -0.01em;
+}
+.portal-eyebrow {
+  color: var(--dwp-emerald) !important;
+}
+.portal-topbar {
+  background: var(--dwp-navy) !important;
+  color: #fff !important;
+}
+body.thedwp-dashboard .card,
+body.thedwp-dashboard .summary-cards .card,
+body.thedwp-dashboard .assets-panel-card,
+body.thedwp-dashboard .table-section,
+body.thedwp-dashboard .recent,
+body.thedwp-dashboard .dash-panel > .page,
+body.thedwp-dashboard .chat-thread,
+body.thedwp-dashboard .dash-activation-card {
+  border-radius: 18px !important;
+}
+body.thedwp-dashboard .card h3 {
+  color: var(--dwp-emerald) !important;
+}
+body.thedwp-dashboard .btn-primary,
+body.thedwp-dashboard .btn-deposit-cta,
+body.thedwp-dashboard .btn-submit-deposit,
+body.thedwp-dashboard .btn-submit-withdraw,
+body.thedwp-dashboard .btn-upload-proof {
+  background: var(--dwp-emerald) !important;
+  border-color: var(--dwp-emerald) !important;
+  border-radius: 999px !important;
+  color: #fff !important;
+}
+body.thedwp-dashboard .btn-primary:hover,
+body.thedwp-dashboard .btn-deposit-cta:hover,
+body.thedwp-dashboard .btn-submit-deposit:hover,
+body.thedwp-dashboard .btn-submit-withdraw:hover,
+body.thedwp-dashboard .btn-upload-proof:hover {
+  background: var(--dwp-emerald-2) !important;
+}
+body.thedwp-dashboard .accnav a.active,
+body.thedwp-dashboard .portal-tab.active {
+  color: #fff !important;
+}
+
+/* ── Admin console ────────────────────────────────────────────────────── */
+body.admin-page {
+  background: #f2f1ec !important;
+  font-family: "Figtree", sans-serif !important;
+  --admin-sidebar-w: 264px;
+}
+.admin-sidebar {
+  background: linear-gradient(180deg, #0a1c2b 0%, #0e2839 100%) !important;
+}
+.admin-tab {
+  color: rgba(248, 246, 241, 0.72) !important;
+}
+.admin-tab:hover {
+  background: rgba(42, 140, 115, 0.18) !important;
+  color: #fff !important;
+}
+.admin-tab--active {
+  background: var(--dwp-emerald) !important;
+  color: #fff !important;
+}
+.admin-page-head h1 {
+  font-family: "Instrument Serif", Georgia, serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(2rem, 3.4vw, 2.8rem) !important;
+  color: var(--dwp-navy) !important;
+}
+.admin-eyebrow {
+  color: var(--dwp-emerald) !important;
+}
+.admin-panel,
+.panel.admin-panel {
+  border-radius: 18px !important;
+}
+.admin-topbar {
+  background: var(--dwp-navy) !important;
+  color: #fff !important;
+}
+.btn-activate,
+.admin-page .btn-primary {
+  background: var(--dwp-emerald) !important;
+  border-color: var(--dwp-emerald) !important;
+  color: #fff !important;
+}
+.btn-activate:hover {
+  background: var(--dwp-emerald-2) !important;
+}
+.stat-card__icon--navy { background: #e3ecf4 !important; color: #17394e !important; }
+.stat-card__icon--green { background: var(--dwp-emerald-soft) !important; color: var(--dwp-emerald) !important; }
+.stat-card__icon--gold { background: #f5ecdc !important; color: #8a5a12 !important; }
+
+/* ── Private Client admin + dashboard additions ───────────────────────── */
+.pc-admin-toolbar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.pc-admin-note {
+  width: 100%;
+  min-height: 38px;
+  border: 1px solid var(--dwp-line);
+  border-radius: 9px;
+  padding: 7px 9px;
+  font-size: 13px;
+  font-family: "Figtree", sans-serif;
+  background: var(--dwp-ivory);
+}
+.pc-admin-amount {
+  width: 104px;
+  border: 1px solid var(--dwp-line);
+  border-radius: 9px;
+  padding: 7px 9px;
+  font-size: 13px;
+  background: var(--dwp-ivory);
+}
+.pc-proof-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+  color: var(--dwp-emerald);
+  font-size: 13px;
+}
+.pc-order-card {
+  background: #fff;
+  border: 1px solid var(--dwp-line);
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 10px rgba(10, 28, 43, 0.05);
+}
+.pc-order-card__head {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.pc-order-card__title {
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--dwp-navy);
+  margin: 0;
+}
+.pc-order-card__meta {
+  font-size: 13px;
+  color: #5b6b73;
+  margin: 3px 0 0;
+}
+.pc-order-card__rows {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--dwp-line);
+  border-bottom: 1px solid var(--dwp-line);
+  font-size: 13.5px;
+  margin-bottom: 14px;
+}
+.pc-order-card__rows span {
+  display: block;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7a8a90;
+  margin-bottom: 2px;
+}
+.pc-order-card__actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.pc-panel-empty {
+  text-align: center;
+  padding: 40px 20px;
+  color: #5b6b73;
+}
+.pc-panel-empty i {
+  font-size: 34px;
+  color: var(--dwp-emerald);
+  display: block;
+  margin-bottom: 10px;
+}
+.pc-panel-head-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.pc-panel-head-actions h2 {
+  margin: 0;
+  font-family: "Figtree", sans-serif !important;
+  font-size: 1.35rem !important;
+  color: var(--dwp-navy);
+}
+.pc-method-editor {
+  display: grid;
+  gap: 16px;
+}
+.pc-method-card {
+  background: var(--dwp-ivory);
+  border: 1px solid var(--dwp-line);
+  border-radius: 14px;
+  padding: 18px;
+  display: grid;
+  gap: 12px;
+}
+.pc-method-card__top {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.pc-method-card input[type="text"],
+.pc-method-card textarea,
+.pc-method-card select {
+  border: 1px solid var(--dwp-line);
+  border-radius: 9px;
+  padding: 9px 11px;
+  font-family: "Figtree", sans-serif;
+  font-size: 14px;
+  background: #fff;
+  color: #1c2a33;
+}
+.pc-method-card textarea {
+  width: 100%;
+  min-height: 88px;
+  resize: vertical;
+}
+.pc-method-card label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #5b6b73;
+  display: block;
+  margin-bottom: 4px;
+}
+.pc-admin-section-title {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dwp-emerald);
+  margin: 10px 0 0;
+}
+.pc-admin-table select,
+.pc-admin-table input[type="text"],
+.pc-admin-table textarea {
+  border: 1px solid var(--dwp-line);
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 13px;
+  font-family: "Figtree", sans-serif;
+  background: var(--dwp-ivory);
+}
+@media (max-width: 700px) {
+  .pc-order-card__head {
+    flex-direction: column;
+  }
+}
+
+/* ── Mobile menu on auth pages (old header markup) ────────────────────── */
+@media (max-width: 768px) {
+  .header .nav {
+    background: #0a1c2b !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 18px 40px rgba(10, 28, 43, 0.35);
+    max-height: calc(100vh - 72px);
+    overflow-y: auto;
+  }
+  .header .nav-item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    color: rgba(248, 246, 241, 0.86) !important;
+    padding: 14px 6px;
+  }
+  .header .nav-item.active {
+    background: rgba(42, 140, 115, 0.28) !important;
+    color: #fff !important;
+  }
+  .header .nav-item.signup-btn-mobile {
+    background: var(--dwp-emerald) !important;
+    color: #fff !important;
+    border-radius: 999px;
+    border-bottom: 0;
+    margin-top: 12px;
+    padding: 12px 18px;
+    text-align: center;
+  }
+}
+
+/* ── Footer used on auth pages (site.css is not loaded there) ─────────── */
+.site-footer {
+  background: var(--dwp-navy);
+  color: rgba(248, 246, 241, 0.66);
+  padding: clamp(54px, 7vw, 82px) 0 0;
+  position: relative;
+  overflow: hidden;
+  font-family: "Figtree", sans-serif;
+}
+.site-footer::before {
+  content: "";
+  position: absolute;
+  left: -140px;
+  bottom: -160px;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(42, 140, 115, 0.22), transparent 65%);
+  pointer-events: none;
+}
+.site-footer .container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.site-footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.site-footer a {
+  text-decoration: none;
+}
+.site-footer .footer-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 36px;
+  padding-bottom: 46px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.site-footer .footer-brand .logo {
+  align-items: flex-start;
+  margin-bottom: 18px;
+}
+.site-footer .footer-brand .logo img {
+  height: 46px;
+  width: auto;
+  max-width: 100%;
+}
+.site-footer .footer-brand p {
+  font-size: 14.5px;
+  line-height: 1.6;
+  max-width: 340px;
+  color: rgba(248, 246, 241, 0.6);
+  margin: 0;
+}
+.site-footer .footer-col h4 {
+  color: var(--dwp-ivory);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin: 0 0 16px;
+}
+.site-footer .footer-col li {
+  margin-bottom: 10px;
+}
+.site-footer .footer-col a {
+  color: rgba(248, 246, 241, 0.68);
+  font-size: 14.5px;
+}
+.site-footer .footer-col a:hover {
+  color: #6fc3a9;
+}
+.site-footer .footer-disclosure {
+  font-size: 12px;
+  line-height: 1.6;
+  color: rgba(248, 246, 241, 0.42);
+  max-width: 980px;
+  padding: 18px 0 8px;
+  margin: 0;
+}
+.site-footer .footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  flex-wrap: wrap;
+  padding: 22px 0 28px;
+  font-size: 12.5px;
+  color: rgba(248, 246, 241, 0.45);
+}
+.site-footer .footer-bottom a {
+  color: rgba(248, 246, 241, 0.6);
+}
+@media (max-width: 900px) {
+  .site-footer .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+}
+@media (max-width: 680px) {
+  .site-footer .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .site-footer .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
