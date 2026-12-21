@@ -270,13 +270,13 @@ a.btn-primary {
   display: none;
 }
 
-.mobile-overlay {
-  background: rgba(0, 0, 0, 0.4);
-  display: none;
-  inset: 0;
-  position: fixed;
-  z-index: 999;
-}
+  .mobile-overlay {
+    background: rgba(0, 0, 0, 0.4);
+    display: none;
+    inset: 0;
+    position: fixed;
+    z-index: 9998;
+  }
 
 .mobile-overlay.active {
   display: block;
@@ -1374,7 +1374,7 @@ a.btn-primary {
     opacity: 0;
     visibility: hidden;
     transition: all 0.3s ease;
-    z-index: 1001;
+    z-index: 9999;
   }
 
   .nav.open {

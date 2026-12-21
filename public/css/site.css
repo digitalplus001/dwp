@@ -340,10 +340,19 @@ button {
   top: 0;
   z-index: 90;
   background: rgba(248, 246, 241, 0.88);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid transparent;
   transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+/* Blur on a pseudo-element so the header does not trap fixed children
+   (the mobile nav drawer and overlay must cover the full viewport). */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  pointer-events: none;
+  z-index: -1;
 }
 .site-header.header-scrolled,
 .site-header.is-scrolled {
@@ -497,7 +506,7 @@ button {
   inset: 0;
   background: rgba(10, 28, 43, 0.45);
   backdrop-filter: blur(3px);
-  z-index: 89;
+  z-index: 9998;
 }
 .mobile-overlay[hidden] {
   display: none;
@@ -519,7 +528,7 @@ button {
     transform: translateX(105%);
     transition: transform 0.35s var(--ease);
     overflow-y: auto;
-    z-index: 95;
+    z-index: 9999;
     margin-left: 0;
   }
   .site-nav.open {

@@ -6,18 +6,38 @@
 
   function closeMobileMenu() {
     if (!nav) return;
+    const isSiteNav = nav.classList.contains("site-nav");
+    const isLegacyNav = nav.classList.contains("nav");
     nav.classList.remove("open");
+    if (isSiteNav) {
+      nav.style.transform = window.innerWidth <= 1080 ? "translateX(105%)" : "";
+      nav.style.visibility = window.innerWidth <= 1080 ? "hidden" : "";
+    } else if (isLegacyNav) {
+      nav.style.transform = window.innerWidth <= 768 ? "translateY(-120%)" : "";
+      nav.style.visibility = window.innerWidth <= 768 ? "hidden" : "";
+    }
     overlay?.classList.remove("active");
     overlay?.setAttribute("hidden", "");
+    if (overlay) overlay.style.display = "none";
     mobileBtn?.setAttribute("aria-expanded", "false");
     document.body.classList.remove("no-scroll");
   }
 
   function openMobileMenu() {
     if (!nav) return;
+    const isSiteNav = nav.classList.contains("site-nav");
+    const isLegacyNav = nav.classList.contains("nav");
     nav.classList.add("open");
+    if (isSiteNav) {
+      nav.style.transform = "none";
+      nav.style.visibility = "visible";
+    } else if (isLegacyNav) {
+      nav.style.transform = "none";
+      nav.style.visibility = "visible";
+    }
     overlay?.classList.add("active");
     overlay?.removeAttribute("hidden");
+    if (overlay) overlay.style.display = "block";
     mobileBtn?.setAttribute("aria-expanded", "true");
     document.body.classList.add("no-scroll");
   }
@@ -40,6 +60,7 @@
   overlay?.addEventListener("click", closeMobileMenu);
 
   nav?.querySelectorAll("a.nav-item, .nav-dropdown__menu a, .mobile-cta a").forEach((link) => {
+    if (link.matches(".nav-dropdown > .nav-item")) return;
     link.addEventListener("click", () => {
       if (window.innerWidth <= 1080) closeMobileMenu();
     });

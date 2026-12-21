@@ -754,7 +754,10 @@
     if (!navMenu || !navOverlay || !menuToggle) return;
     navMenu.classList.add("open");
     navMenu.setAttribute("aria-hidden", "false");
+    navMenu.style.transform = "none";
+    navMenu.style.visibility = "visible";
     navOverlay.hidden = false;
+    navOverlay.style.display = "block";
     menuToggle.classList.add("open");
     menuToggle.setAttribute("aria-expanded", "true");
     document.body.style.overflow = "hidden";
@@ -766,7 +769,10 @@
     const narrow = window.innerWidth <= 1024;
     navMenu.classList.remove("open");
     navMenu.setAttribute("aria-hidden", narrow ? "true" : "false");
+    navMenu.style.transform = narrow ? "translateX(-102%)" : "";
+    navMenu.style.visibility = narrow ? "hidden" : "";
     navOverlay.hidden = true;
+    navOverlay.style.display = "none";
     menuToggle.classList.remove("open");
     menuToggle.setAttribute("aria-expanded", "false");
     document.body.style.overflow = "";

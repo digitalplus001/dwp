@@ -2598,8 +2598,13 @@
 
   function setAdminDrawer(open) {
     document.body.classList.toggle("admin-drawer-open", !!open);
-    if (scrimEl) scrimEl.hidden = !open;
+    if (scrimEl) { scrimEl.hidden = !open; scrimEl.style.display = open ? "block" : "none"; }
     if (menuBtnEl) menuBtnEl.setAttribute("aria-expanded", String(!!open));
+    if (sidebarEl) {
+      sidebarEl.style.transform = open ? "none" : "translateX(-102%)";
+      sidebarEl.style.visibility = open ? "visible" : "hidden";
+    }
+    document.body.style.overflow = open ? "hidden" : "";
     if (!open && sidebarEl) sidebarEl.scrollTop = 0;
   }
 

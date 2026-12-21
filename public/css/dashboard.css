@@ -2544,9 +2544,7 @@ select.portfolio-field {
 .impersonation-banner {
   background: #7c3aed;
   color: #fff;
-  position: sticky;
-  top: 0;
-  z-index: 9999;
+  position: relative;
   width: 100%;
   box-shadow: 0 2px 8px rgba(124, 58, 237, 0.35);
 }
@@ -2995,7 +2993,7 @@ body.thedwp-dashboard {
     transition: transform 0.25s ease, visibility 0.25s;
     visibility: hidden;
     width: min(300px, 85vw);
-    z-index: 980;
+    z-index: 9999;
   }
 
   .portal-sidebar.open {
@@ -3033,7 +3031,7 @@ body.thedwp-dashboard {
     position: fixed;
     right: 0;
     top: 0;
-    z-index: 970;
+    z-index: 9998;
   }
 
   .portal-main {

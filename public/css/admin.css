@@ -462,7 +462,7 @@ body.admin-page .admin-sidebar__nav .admin-tab--active i {
     transition: transform 0.25s ease, visibility 0.25s;
     visibility: hidden;
     width: min(300px, 85vw);
-    z-index: 980;
+    z-index: 9999;
   }
 
   body.admin-drawer-open .admin-sidebar {
@@ -478,7 +478,7 @@ body.admin-page .admin-sidebar__nav .admin-tab--active i {
     position: fixed;
     right: 0;
     top: 0;
-    z-index: 970;
+    z-index: 9998;
   }
 
   body.admin-drawer-open .admin-scrim {
